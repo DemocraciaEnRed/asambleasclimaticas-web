@@ -57,33 +57,22 @@ export default async function Impact({ params: { lang } }) {
         </div>
       </section>
 
-      {/* Detrás de cada fila de la tabla: en qué está cada asamblea, qué pasó y su recorrido. */}
-      <section className="impact-list">
-        <h2 className="wrap impact-list-title">{P.detailTitle}</h2>
-        {t.assemblies.map((a) => (
-          <article key={a.code} className="impact" style={tint(a.code)}>
-            <div className="wrap impact-grid">
-              <div className="impact-side">
-                <span className="impact-art" aria-hidden="true" />
+      {/* En qué está cada asamblea hoy. El detalle (qué pasó y su recorrido) vive en la página de cada una, para no repetirlo. */}
+      <section className="wrap impact-list">
+        <h2 className="impact-list-title">{P.detailTitle}</h2>
+        <ul>
+          {t.assemblies.map((a) => (
+            <li key={a.code} className="impact" style={tint(a.code)}>
+              <span className="impact-art" aria-hidden="true" />
+              <div className="impact-name">
                 <p className="caps">{a.country}</p>
                 <h3><a href={link(lang, `asambleas/${a.code}/`)}>{a.city}</a></h3>
-                <p className="impact-status">{a.status}</p>
               </div>
-              <div className="impact-body">
-                <p>{a.after}</p>
-                <ol className="trail">
-                  {a.milestones.map((m) => (
-                    <li key={m.what}>
-                      <span className="caps">{m.when}</span>
-                      <span>{m.what}</span>
-                    </li>
-                  ))}
-                </ol>
-                <Paren href={link(lang, `asambleas/${a.code}/`)}>{t.labels.seeAssembly}</Paren>
-              </div>
-            </div>
-          </article>
-        ))}
+              <p className="impact-status">{a.status}</p>
+              <Paren href={link(lang, `asambleas/${a.code}/`)}>{t.labels.seeAssembly}</Paren>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   )

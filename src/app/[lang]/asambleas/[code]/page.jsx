@@ -53,10 +53,9 @@ export default async function Assembly({ params: { lang, code } }) {
           <div className="a-side">
             <span className="a-step-n">1</span>
             <h2>{L.how}</h2>
-            <p className="a-side-note caps">{a.dates}</p>
+            <p className="a-side-note"><span className="caps">{L.leader}</span>{a.leader}</p>
           </div>
           {a.how.map((p) => <p key={p}>{p}</p>)}
-          <p className="muted"><b>{L.leader}:</b> {a.leader}</p>
         </section>
 
         <section className="a-outcome">
@@ -80,7 +79,7 @@ export default async function Assembly({ params: { lang, code } }) {
                 </li>
               ))}
             </ul>
-            <a className="a-side-link" href={link(lang, 'incidencia/')}>{t.nav.impact}</a>
+            <Paren href={link(lang, 'incidencia/')}>{t.nav.impact}</Paren>
           </div>
           <p>{a.after}</p>
           <ol className="trail">
