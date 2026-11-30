@@ -9,9 +9,11 @@ export function Cutout({ code, className = '' }) {
 }
 
 // El llamado a la acción de la marca: mayúsculas espaciadas entre paréntesis, como el "(re)" del logo.
+// Los enlaces a otros sitios (como el Pacto) se abren en otra pestaña, igual que el resto de los hipervínculos externos.
 export function Paren({ href, children, light }) {
+  const external = /^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   return (
-    <a className={`paren caps ${light ? 'is-light' : ''}`} href={href}>
+    <a className={`paren caps ${light ? 'is-light' : ''}`} href={href} {...external}>
       <span aria-hidden="true">(</span>{children}<span aria-hidden="true">)</span>
     </a>
   )
@@ -76,4 +78,30 @@ const FLAGS = {
 
 export function Flag({ code }) {
   return <svg className="flag" viewBox="0 0 30 20" aria-hidden="true">{FLAGS[code]}</svg>
+}
+
+// Estado de una etapa de incidencia: cumplida, en curso o pendiente (Incidencia y página de cada asamblea).
+export function StageIcon({ status, label }) {
+  if (status === 'done') {
+    return (
+      <svg className="stage-icon" viewBox="0 0 32 32" role="img" aria-label={label}>
+        <path d="M7 16.5l6 6L25 9" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+
+  if (status === 'progress') {
+    return (
+      <svg className="stage-icon" viewBox="0 0 32 32" role="img" aria-label={label}>
+        <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" strokeWidth="3" />
+        <path d="M16 9v7l5 3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg className="stage-icon" viewBox="0 0 32 32" role="img" aria-label={label}>
+      <path d="M9 9l14 14M23 9L9 23" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  )
 }

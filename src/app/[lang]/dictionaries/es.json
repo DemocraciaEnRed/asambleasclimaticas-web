@@ -105,6 +105,7 @@
     "title": "Incidencia",
     "intro": "Una asamblea no termina cuando entrega sus recomendaciones. Acá seguimos qué pasó con cada una: quién respondió, qué se implementó y qué sigue pendiente.",
     "stagesTitle": "El recorrido de cada asamblea",
+    "detailTitle": "Qué pasó con cada asamblea",
     "stages": ["Deliberó", "Entregó recomendaciones", "El gobierno respondió", "Hay seguimiento ciudadano"],
     "done": "Sí",
     "pending": "Todavía no",

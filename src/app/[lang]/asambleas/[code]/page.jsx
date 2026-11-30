@@ -1,4 +1,4 @@
-import { Cutout, Paren } from '@/components/bits'
+import { Cutout, Paren, StageIcon } from '@/components/bits'
 import Library from '@/components/Library'
 import Share from '@/components/Share'
 import { SITE, link, resourcesFor, tint } from '@/lib/site'
@@ -24,6 +24,8 @@ export default async function Assembly({ params: { lang, code } }) {
   const videos = all.filter((r) => r.youtube)
   const rest = all.filter((r) => !r.youtube)
   const L = t.labels
+  const P = t.impactPage
+  const word = { done: P.done, pending: P.pending, progress: P.inProgress }
 
   return (
     <article style={tint(code)}>
@@ -45,20 +47,41 @@ export default async function Assembly({ params: { lang, code } }) {
         </dl>
       </div>
 
+      {/* Cronología: el título de cada eje a la izquierda y, debajo, un dato propio de ese eje para que la columna no quede vacía. */}
       <div className="wrap a-body">
         <section>
-          <h2>{L.how}</h2>
+          <div className="a-side">
+            <span className="a-step-n">1</span>
+            <h2>{L.how}</h2>
+            <p className="a-side-note caps">{a.dates}</p>
+          </div>
           {a.how.map((p) => <p key={p}>{p}</p>)}
           <p className="muted"><b>{L.leader}:</b> {a.leader}</p>
         </section>
 
         <section className="a-outcome">
-          <h2>{L.outcome}</h2>
+          <div className="a-side">
+            <span className="a-step-n">2</span>
+            <h2>{L.outcome}</h2>
+            <Cutout code={code} className="a-side-art" />
+          </div>
           <p className="big-quote">{a.outcome}</p>
         </section>
 
         <section>
-          <h2>{L.after}</h2>
+          <div className="a-side">
+            <span className="a-step-n">3</span>
+            <h2>{L.after}</h2>
+            <ul className="a-side-stages" aria-label={P.stagesTitle}>
+              {P.stages.map((stage, s) => (
+                <li key={stage} className={`st-${a.stages[s]}`}>
+                  <StageIcon status={a.stages[s]} label={word[a.stages[s]]} />
+                  <span>{stage}</span>
+                </li>
+              ))}
+            </ul>
+            <a className="a-side-link" href={link(lang, 'incidencia/')}>{t.nav.impact}</a>
+          </div>
           <p>{a.after}</p>
           <ol className="trail">
             {a.milestones.map((m) => (
@@ -71,7 +94,11 @@ export default async function Assembly({ params: { lang, code } }) {
         </section>
 
         <section>
-          <h2 className="caps small-title">{L.actors}</h2>
+          <div className="a-side">
+            <span className="a-step-n">4</span>
+            <h2 className="caps small-title">{L.actors}</h2>
+            <p className="a-side-count"><span className="num">{a.actors.length}</span></p>
+          </div>
           <ul className="tags">{a.actors.map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
       </div>

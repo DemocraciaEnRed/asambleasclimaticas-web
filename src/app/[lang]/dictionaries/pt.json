@@ -105,6 +105,7 @@
     "title": "Incidência",
     "intro": "Uma assembleia não termina quando entrega as suas recomendações. Aqui acompanhamos o que aconteceu com cada uma: quem respondeu, o que foi implementado e o que continua pendente.",
     "stagesTitle": "O percurso de cada assembleia",
+    "detailTitle": "O que aconteceu com cada assembleia",
     "stages": ["Deliberou", "Entregou recomendações", "O governo respondeu", "Há acompanhamento cidadão"],
     "done": "Sim",
     "pending": "Ainda não",
