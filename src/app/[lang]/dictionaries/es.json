@@ -1,6 +1,6 @@
 {
   "lang": "es",
-  "other": { "lang": "pt", "label": "Português", "short": "ESP" },
+  "other": { "lang": "pt", "label": "Português", "read": "Leer en", "group": "Idioma" },
   "logoAlt": "(re)surgentes, Asambleas Climáticas",
   "tagline": "Asambleas climáticas",
   "skip": "Ir al contenido",
@@ -121,7 +121,9 @@
     "filterType": "Tipo",
     "network": "Red",
     "types": { "report": "Informes", "press": "Prensa", "video": "Videos", "social": "Redes", "gallery": "Fotos y videos" },
-    "empty": "No hay materiales con esos filtros. Probá con otra asamblea o con otro tipo.",
+    "empty": "No hay materiales con esos filtros. Probá con otra palabra, otra asamblea o con otro tipo.",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar por palabra clave",
     "language": "Idioma",
     "count": "materiales"
   },
@@ -132,12 +134,11 @@
     "whatIs": "Las Asambleas Climáticas son mecanismos de democracia deliberativa: personas seleccionadas al azar estudian, discuten y asumen un rol central en las decisiones sobre el clima.",
     "consortiumTitle": "Consorcio",
     "consortium": [
-      { "name": "Delibera Brasil", "city": "Bujarú", "url": "https://deliberabrasil.org" },
-      { "name": "Democracia en Red", "city": "Mar del Plata", "url": "https://democraciaenred.org" },
-      { "name": "Extituto", "city": "Buenaventura", "url": null },
-      { "name": "SUR, Instituto del Sur Urbano", "city": "Nuevo León", "url": null }
+      { "name": "Delibera Brasil", "country": "br", "countryName": "Brasil", "url": "https://deliberabrasil.org", "text": "Organización de la sociedad civil que promueve la democracia deliberativa en Brasil: diseña y acompaña asambleas, jurados y otros espacios donde la ciudadanía delibera sobre asuntos públicos." },
+      { "name": "Democracia en Red", "country": "ar", "countryName": "Argentina", "url": "https://democraciaenred.org", "text": "Organización argentina que desarrolla herramientas y procesos abiertos para que la ciudadanía participe en las decisiones públicas y las instituciones sean más transparentes." },
+      { "name": "Extituto", "country": "co", "countryName": "Colombia", "url": "https://www.extituto.org/", "text": "Extituto de Política Abierta, organización colombiana que impulsa la innovación política y la participación ciudadana para transformar la forma de hacer y decidir lo público." },
+      { "name": "SUR, Instituto del Sur Urbano", "country": "mx", "countryName": "México", "url": "https://sur.institute/", "text": "Centro de pensamiento y acción mexicano que trabaja por ciudades más justas, sostenibles y democráticas, con investigación aplicada y participación ciudadana." }
     ],
-    "partnersTitle": "Alianzas y organizaciones participantes",
     "contactTitle": "Contacto",
     "contact": "Para hablar con la red, escribile a la organización que coordina la asamblea de tu país."
   },

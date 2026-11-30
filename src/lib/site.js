@@ -27,19 +27,12 @@ const CDN = 'https://democraciaenred.nyc3.digitaloceanspaces.com/projects/asambl
 export const CONSORTIUM = [
   { name: 'Delibera Brasil', logo: `${CDN}/delibera-logo.png`, url: 'https://deliberabrasil.org' },
   { name: 'Democracia en Red', logo: `${CDN}/der-logo.png`, url: 'https://democraciaenred.org' },
-  { name: 'Extituto', logo: `${CDN}/extituto-logo.png`, url: null },
-  { name: 'SUR, Instituto del Sur Urbano', logo: `${CDN}/sur-logo.png`, url: null },
+  { name: 'Extituto', logo: `${CDN}/extituto-logo.png`, url: 'https://www.extituto.org/' },
+  { name: 'SUR, Instituto del Sur Urbano', logo: `${CDN}/sur-logo.png`, url: 'https://sur.institute/' },
 ]
 
-export const PARTNERS = [
-  ['der', 'Democracia en Red'],
-  ['open-society', 'Open Society Foundations'],
-  ['ned', 'National Endowment for Democracy'],
-  ['friedrich', 'Friedrich-Ebert-Stiftung'],
-  ['corona', 'Fundación Corona'],
-  ['artemisas', 'Artemisas'],
-  ['labicpa', 'LabICPA'],
-]
+// Selector de idioma: código visible y nombre completo para lectores de pantalla.
+export const LANG_NAMES = { es: ['ES', 'Español'], pt: ['PT', 'Português'] }
 
 export const SITE = 'https://resurgentes.org'
 

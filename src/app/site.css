@@ -102,12 +102,24 @@ section { padding-block: clamp(2.75rem, 5.5vw, 4.75rem); }
 .top-logo { text-decoration: none; }
 .top-nav { display: flex; align-items: center; gap: clamp(.9rem, 2vw, 2rem); font-weight: 600; }
 .top-nav a { text-decoration: none; }
-.top-nav a:not(.top-lang)::before, .top-nav a:not(.top-lang)::after { font-weight: 200; opacity: 0; transition: opacity .2s; }
-.top-nav a:not(.top-lang)::before { content: "("; margin-right: .1em; }
-.top-nav a:not(.top-lang)::after { content: ")"; margin-left: .1em; }
-.top-nav a:hover::before, .top-nav a:hover::after,
-.top-nav a[aria-current="page"]::before, .top-nav a[aria-current="page"]::after { opacity: 1; }
-.top-lang { padding: .3rem .1rem; border-bottom: 2px solid currentColor; }
+/* El paréntesis marca la sección actual y se insinúa al pasar el mouse: el mismo recurso en header, footer y filtros. */
+.top-nav > a::before, .top-nav > a::after, .foot-nav a::before, .foot-nav a::after { font-weight: 200; opacity: 0; transition: opacity .2s; }
+.top-nav > a::before, .foot-nav a::before { content: "("; margin-right: .1em; }
+.top-nav > a::after, .foot-nav a::after { content: ")"; margin-left: .1em; }
+.top-nav > a:hover::before, .top-nav > a:hover::after,
+.top-nav > a[aria-current="page"]::before, .top-nav > a[aria-current="page"]::after,
+.foot-nav a:hover::before, .foot-nav a:hover::after,
+.foot-nav a[aria-current="page"]::before, .foot-nav a[aria-current="page"]::after { opacity: 1; }
+.foot-nav a[target="_blank"]::after { content: ") ↗"; }
+
+/* Selector de idioma: globo + los dos idiomas; el actual entre paréntesis, el otro subrayado como enlace. */
+.top-lang { display: flex; align-items: center; gap: .55em; font-size: .72rem; white-space: nowrap; }
+.top-lang-icon { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.top-lang .is-current::before { content: "("; }
+.top-lang .is-current::after { content: ")"; }
+.top-lang .is-current::before, .top-lang .is-current::after { font-family: var(--f-text); font-weight: 200; font-size: 1.5em; letter-spacing: 0; vertical-align: -.1em; }
+.top-lang a { padding: .3rem .1rem; border-bottom: 2px solid currentColor; transition: border-color .2s, color .2s; }
+.top-lang a:hover, .top-lang a:focus-visible { border-bottom-color: var(--naranja); }
 .top-toggle { display: none; background: none; border: 0; color: inherit; cursor: pointer; padding: .5rem 0; border-bottom: 2px solid currentColor; }
 
 @media (max-width: 62rem) { .logo-tag { display: none; } }
@@ -235,6 +247,14 @@ section { padding-block: clamp(2.75rem, 5.5vw, 4.75rem); }
 .res-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
 .res-meta { font-size: .95rem; text-align: right; }
 .res-meta b { margin-right: .5rem; }
+/* Versión compacta (materiales de una asamblea): filas más bajas para recorrer listas largas. */
+.resources.is-compact a { grid-template-columns: 7.5rem 1fr auto; padding-block: .7rem; }
+.resources.is-compact a::before { top: .7rem; bottom: .7rem; }
+.resources.is-compact .res-title { font-size: 1.02rem; }
+.resources.is-compact .res-meta { font-size: .88rem; }
+.a-resources .filters { margin-top: 1.5rem; }
+.a-resources .lib-count { margin-top: 1.25rem; }
+.a-resources .lib-count .num { font-size: 2rem; }
 @media (max-width: 44rem) {
   .resources a { grid-template-columns: 1fr; }
   .res-meta { text-align: left; }
@@ -259,9 +279,8 @@ section { padding-block: clamp(2.75rem, 5.5vw, 4.75rem); }
 .foot-brand p { margin: 0; }
 .foot-license { margin-top: 1.75rem !important; font-size: .9rem; }
 .foot-brand a { text-decoration: none; }
-.foot nav { display: grid; gap: .3rem; font-weight: 600; }
-.foot nav a { text-decoration: none; }
-.foot nav a:hover { text-decoration: underline; }
+.foot-nav { display: grid; justify-items: start; gap: .3rem; font-weight: 600; }
+.foot-nav a { text-decoration: none; }
 .foot-orgs h2 { margin-bottom: 1rem; }
 .foot-orgs ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
 .foot-orgs li { background: var(--crema); display: grid; place-items: center; padding: .9rem; min-height: 5rem; }
@@ -381,6 +400,14 @@ thead th { padding-bottom: .75rem; }
 .filters { display: grid; gap: 1.25rem; }
 .filter { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline; }
 .filter legend { float: left; width: 8.5rem; padding: 0; }
+.lib-search { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 0; }
+.lib-search > .caps { width: 8.5rem; }
+.lib-search input {
+  flex: 1 1 16rem; max-width: 32rem; font: inherit; font-size: 1.1rem; color: inherit; background: transparent;
+  border: 0; border-bottom: 2px solid var(--cafe); border-radius: 0; padding: .35rem 0;
+}
+.lib-search input:focus { outline: none; border-color: var(--naranja); }
+.lib-search input::placeholder { color: var(--cafe); opacity: .55; }
 .filter button {
   background: none; border: 0; padding: .2rem 0; color: inherit; cursor: pointer;
   font: inherit; font-weight: 600; font-size: 1.1rem;
@@ -428,9 +455,13 @@ thead th { padding-bottom: .75rem; }
 .about-photo { padding: 0; height: clamp(16rem, 45vw, 32rem); background: url(/images/marca/kv-barrio.jpg) center / cover; }
 .about-text { display: grid; gap: 2rem; max-width: 56rem; }
 .pattern-band { padding: 0; height: clamp(14rem, 34vw, 26rem); background: url(/images/marca/patrones.jpg) center / cover; }
-.consortium ul { list-style: none; padding: 0; margin-top: 2rem; }
-.consortium li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; border-top: 1px solid var(--cafe); padding-block: 1.25rem; }
-.consortium li:last-child { border-bottom: 1px solid var(--cafe); }
-.consortium li > :first-child { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 600; letter-spacing: -.02em; }
+.consortium ul { list-style: none; padding: 0; margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem 2rem; }
+.consortium li { display: grid; align-content: start; gap: .75rem; border-top: 1px solid var(--cafe); padding-top: 1.25rem; }
+.consortium h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.02em; }
+.consortium h3 a { text-decoration: none; }
+.consortium h3 a:hover { text-decoration: underline; }
+.org-country { display: flex; align-items: center; gap: .6rem; }
+.flag { width: 1.9rem; height: auto; flex: none; outline: 1px solid rgb(43 27 24 / .25); }
+.org-text { font-size: 1rem; }
 .contact { padding-top: 0; }
 .contact .lead { margin-top: 1.25rem; }

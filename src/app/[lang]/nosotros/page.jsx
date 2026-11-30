@@ -1,4 +1,4 @@
-import { Paren, Partners } from '@/components/bits'
+import { Flag, Paren } from '@/components/bits'
 import { link } from '@/lib/site'
 import { getDictionary } from '../dictionaries'
 
@@ -31,8 +31,9 @@ export default async function About({ params: { lang } }) {
         <ul>
           {A.consortium.map((o) => (
             <li key={o.name}>
-              {o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer">{o.name}</a> : <span>{o.name}</span>}
-              <span className="caps">{o.city}</span>
+              <p className="org-country caps"><Flag code={o.country} />{o.countryName}</p>
+              <h3>{o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer">{o.name}</a> : o.name}</h3>
+              <p className="org-text">{o.text}</p>
             </li>
           ))}
         </ul>
@@ -44,7 +45,6 @@ export default async function About({ params: { lang } }) {
         <Paren href={link(lang, 'contacto/')}>{t.contactPage.send}</Paren>
       </section>
 
-      <Partners title={A.partnersTitle} />
     </>
   )
 }

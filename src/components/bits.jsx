@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import { CONSORTIUM, PAGES, PARTNERS, link, tint } from '@/lib/site'
+import { CONSORTIUM, link, tint } from '@/lib/site'
+import FooterNav from './FooterNav'
 import Logo from './Logo'
 
 // Una ilustración de la marca recortada en papel crema, teñida con una máscara CSS.
@@ -16,19 +17,6 @@ export function Paren({ href, children, light }) {
   )
 }
 
-export function Partners({ title }) {
-  return (
-    <section className="partners wrap">
-      <h2 className="caps small-title">{title}</h2>
-      <ul>
-        {PARTNERS.map(([file, name]) => (
-          <li key={file}><img src={`/images/logos/${file}.png`} alt={name} loading="lazy" /></li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 // Footer institucional: los logos y sitios del consorcio, como pide el brief.
 export function Footer({ t }) {
   return (
@@ -41,11 +29,7 @@ export function Footer({ t }) {
             <p className="foot-license">{t.footer.license}</p>
           </div>
         </div>
-        <nav aria-label={t.menu}>
-          <a href={link(t.lang)}>{t.nav.home}</a>
-          {PAGES.map(([key, path]) => <a key={key} href={link(t.lang, path)}>{t.nav[key]}</a>)}
-          <a href={t.pacto.url}>{t.pacto.title}</a>
-        </nav>
+        <FooterNav t={t} />
         <div className="foot-orgs">
           <h2 className="caps">{t.aboutPage.consortiumTitle}</h2>
           <ul>
@@ -63,9 +47,9 @@ export function Footer({ t }) {
   )
 }
 
-export function ResourceList({ t, items, showAssembly, cities }) {
+export function ResourceList({ t, items, showAssembly, cities, compact }) {
   return (
-    <ul className="resources">
+    <ul className={`resources ${compact ? 'is-compact' : ''}`}>
       {items.map((r) => (
         <li key={r.url} style={tint(r.assembly)}>
           <a href={r.url} target="_blank" rel="noopener noreferrer">
@@ -80,4 +64,16 @@ export function ResourceList({ t, items, showAssembly, cities }) {
       ))}
     </ul>
   )
+}
+
+// Banderas mínimas (simplificadas a propósito) para identificar el país de cada organización.
+const FLAGS = {
+  ar: <><rect width="30" height="20" fill="#74acdf" /><rect y="6.67" width="30" height="6.67" fill="#fff" /><circle cx="15" cy="10" r="2.2" fill="#f6b40e" /></>,
+  br: <><rect width="30" height="20" fill="#009c3b" /><path d="M15 2.5 27 10 15 17.5 3 10Z" fill="#ffdf00" /><circle cx="15" cy="10" r="3.6" fill="#002776" /></>,
+  co: <><rect width="30" height="20" fill="#ce1126" /><rect width="30" height="15" fill="#003893" /><rect width="30" height="10" fill="#fcd116" /></>,
+  mx: <><rect width="30" height="20" fill="#fff" /><rect width="10" height="20" fill="#006847" /><rect x="20" width="10" height="20" fill="#ce1126" /><circle cx="15" cy="10" r="2.2" fill="#8c5a2b" /></>,
+}
+
+export function Flag({ code }) {
+  return <svg className="flag" viewBox="0 0 30 20" aria-hidden="true">{FLAGS[code]}</svg>
 }

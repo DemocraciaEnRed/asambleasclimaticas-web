@@ -1,4 +1,5 @@
-import { Cutout, Paren, ResourceList } from '@/components/bits'
+import { Cutout, Paren } from '@/components/bits'
+import Library from '@/components/Library'
 import Share from '@/components/Share'
 import { SITE, link, resourcesFor, tint } from '@/lib/site'
 import { getDictionary } from '../../dictionaries'
@@ -102,7 +103,7 @@ export default async function Assembly({ params: { lang, code } }) {
       {rest.length > 0 && (
         <section className="wrap a-resources">
           <h2>{L.resources}</h2>
-          <ResourceList t={t} items={rest} />
+          <Library t={t} items={rest} compact />
         </section>
       )}
 
